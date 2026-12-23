@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Navidad, Gabriel</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes/index.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px 14px; background: radial-gradient(circle at 50% 25%, #8f1d2c, #4a0b17 75%);
+    font-family: Georgia, "Times New Roman", serif; color: #fff6e6; overflow-x: hidden;
+  }
+  #nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+  .tarjeta {
+    position: relative; width: 100%; max-width: 430px; padding: 34px 22px 30px; text-align: center;
+    background: linear-gradient(#0f3d30, #0a2a22); border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.5);
+  }
+  .tarjeta::before {
+    content: ""; position: absolute; inset: 10px; border: 1.5px solid #e3b95b;
+    border-radius: 11px; pointer-events: none;
+  }
+  h1 { font-weight: 400; line-height: 1.1; }
+  .feliz { display: block; font-family: "Great Vibes", "Brush Script MT", cursive; font-size: clamp(46px, 14vw, 62px); }
+  .nombre { display: block; margin-top: 4px; font-family: "Great Vibes", "Brush Script MT", cursive; font-size: clamp(58px, 18vw, 80px); color: #f4cd74; }
+  .arbol { width: 74%; max-width: 270px; display: block; margin: 12px auto 0; }
+  .luz { animation: brillo 2s ease-in-out infinite alternate; }
+  .luz:nth-child(3n) { animation-delay: -.7s; }
+  .luz:nth-child(3n+1) { animation-delay: -1.4s; }
+  @keyframes brillo { from { opacity: .4; } to { opacity: 1; } }
+  .estrella { transform-origin: 150px 26px; animation: latido 2.4s ease-in-out infinite; }
+  @keyframes latido { 50% { transform: scale(1.14); } }
+  .regalo { background: none; border: 0; cursor: pointer; padding: 6px; color: inherit; font: inherit; border-radius: 10px; }
+  .regalo:focus-visible { outline: 2px solid #f4cd74; }
+  .regalo svg { width: 92px; display: block; margin: 0 auto; overflow: visible; }
+  .tapa { transform-origin: 90px 40px; transition: transform .7s cubic-bezier(.3,1.5,.5,1); }
+  .abierto .tapa { transform: translate(6px,-16px) rotate(20deg); }
+  .pista { display: block; margin-top: 8px; font-size: 16px; }
+  .abierto .pista { display: none; }
+  .mensaje { display: none; padding: 8px 12px 6px; font-size: 18px; line-height: 1.55; }
+  .mensaje.ver { display: block; animation: subir .9s ease-out; }
+  .mensaje p + p { margin-top: 10px; }
+  .firma { color: #f4cd74; font-style: italic; }
+  @keyframes subir { from { opacity: 0; transform: translateY(16px); } }
+  .corazon { position: fixed; z-index: 3; pointer-events: none; color: #ff7086; animation: volar 2.4s ease-out forwards; }
+  @keyframes volar { to { transform: translate(var(--x), -260px) rotate(var(--r)); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<main class="tarjeta">
+  <h1><span class="feliz">Feliz Navidad</span> <span class="nombre">Gabriel</span></h1>
+
+  <svg class="arbol" viewBox="0 0 300 300" role="img" aria-label="Árbol de Navidad con luces">
+    <rect x="136" y="250" width="28" height="36" rx="3" fill="#7a4a2a"/>
+    <path d="M150 128 L246 256 Q150 276 54 256 Z" fill="#1f7a4d"/>
+    <path d="M150 78 L224 190 Q150 208 76 190 Z" fill="#27915b"/>
+    <path d="M150 30 L200 124 Q150 140 100 124 Z" fill="#32a86b"/>
+    <g fill="none" stroke="#f4cd74" stroke-width="2.5" stroke-linecap="round">
+      <path d="M116 95 Q150 118 186 98"/>
+      <path d="M92 166 Q150 196 210 168"/>
+      <path d="M70 235 Q150 264 232 237"/>
+    </g>
+    <g>
+      <circle class="luz" cx="132" cy="104" r="6" fill="#ff5d6c"/>
+      <circle class="luz" cx="165" cy="106" r="6" fill="#ffe08a"/>
+      <circle class="luz" cx="150" cy="72" r="5" fill="#8fd8ff"/>
+      <circle class="luz" cx="112" cy="175" r="7" fill="#8fd8ff"/>
+      <circle class="luz" cx="150" cy="181" r="7" fill="#ff5d6c"/>
+      <circle class="luz" cx="189" cy="175" r="7" fill="#ffe08a"/>
+      <circle class="luz" cx="128" cy="146" r="6" fill="#ffe08a"/>
+      <circle class="luz" cx="172" cy="148" r="6" fill="#ff5d6c"/>
+      <circle class="luz" cx="95" cy="243" r="8" fill="#ff5d6c"/>
+      <circle class="luz" cx="132" cy="250" r="8" fill="#ffe08a"/>
+      <circle class="luz" cx="170" cy="250" r="8" fill="#8fd8ff"/>
+      <circle class="luz" cx="207" cy="243" r="8" fill="#ff5d6c"/>
+      <circle class="luz" cx="118" cy="216" r="6" fill="#8fd8ff"/>
+      <circle class="luz" cx="184" cy="216" r="6" fill="#ffe08a"/>
+    </g>
+    <path class="estrella" fill="#ffd766" d="M150 4 L156 19 L172 20 L160 30 L164 46 L150 37 L136 46 L140 30 L128 20 L144 19 Z"/>
+  </svg>
+
+  <button class="regalo" id="regalo" type="button" aria-expanded="false" aria-controls="mensaje">
+    <svg viewBox="0 0 100 96" aria-hidden="true">
+      <rect x="12" y="42" width="76" height="50" rx="4" fill="#c62c40"/>
+      <rect x="43" y="42" width="14" height="50" fill="#f4cd74"/>
+      <g class="tapa">
+        <rect x="6" y="28" width="88" height="17" rx="4" fill="#dd3d51"/>
+        <rect x="43" y="28" width="14" height="17" fill="#f4cd74"/>
+        <path d="M50 28 C22 26 24 4 38 10 C46 14 50 28 50 28 C50 28 54 14 62 10 C76 4 78 26 50 28 Z" fill="none" stroke="#f4cd74" stroke-width="5" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <span class="pista">Toca el regalo</span>
+  </button>
+
+  <div class="mensaje" id="mensaje" aria-live="polite">
+    <p>Mi Gabrielito, que esta Navidad esté llena de alegría, abrazos y muchas risas juntos.</p>
+    <p>Te amo mucho.</p>
+    <p class="firma">Con amor, tu fan número uno ❤️</p>
+  </div>
+</main>
+
+<script>
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const regalo = document.getElementById('regalo');
+  const mensaje = document.getElementById('mensaje');
+
+  regalo.addEventListener('click', () => {
+    regalo.classList.add('abierto');
+    regalo.setAttribute('aria-expanded', 'true');
+    mensaje.classList.add('ver');
+    mensaje.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'nearest' });
+    if (quieto) return;
+    const r = regalo.getBoundingClientRect();
+    for (let i = 0; i < 16; i++) {
+      const c = document.createElement('span');
+      c.className = 'corazon';
+      c.textContent = '♥';
+      c.style.left = r.left + r.width / 2 - 10 + 'px';
+      c.style.top = r.top + 20 + 'px';
+      c.style.fontSize = 16 + Math.random() * 20 + 'px';
+      c.style.animationDelay = Math.random() * .5 + 's';
+      c.style.setProperty('--x', Math.random() * 260 - 130 + 'px');
+      c.style.setProperty('--r', Math.random() * 80 - 40 + 'deg');
+      c.addEventListener('animationend', () => c.remove());
+      document.body.appendChild(c);
+    }
+  });
+
+  if (!quieto) {
+    const lienzo = document.getElementById('nieve');
+    const ctx = lienzo.getContext('2d');
+    const ajustar = () => { lienzo.width = innerWidth; lienzo.height = innerHeight; };
+    ajustar();
+    addEventListener('resize', ajustar);
+    const copos = Array.from({ length: 70 }, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: 1 + Math.random() * 2.5, v: .4 + Math.random(), f: Math.random() * 6
+    }));
+    (function nevar() {
+      ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+      ctx.fillStyle = 'rgba(255,255,255,.75)';
+      for (const c of copos) {
+        c.y += c.v; c.f += .01; c.x += Math.sin(c.f) * .4;
+        if (c.y > lienzo.height + 5) { c.y = -5; c.x = Math.random() * lienzo.width; }
+        ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 7); ctx.fill();
+      }
+      requestAnimationFrame(nevar);
+    })();
+  }
+</script>
+</body>
+</html>
